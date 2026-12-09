@@ -1059,6 +1059,7 @@ footer a:hover,
 .role-staff-3 { background: #87ceeb; }
 .role-staff-4 { background: #808080; }
 .role-staff-5 { background: #b22222; }
+.role-staff-6 { background: #40E0D0; }
 
 /* タブレット〜中画面では2列 */
 @media (max-width: 900px) {
