@@ -137,3 +137,66 @@
     <a href="https://x.com/flare_cafe_" target="_blank" class="sns-btn">公式 𝕏 (@flare_cafe_)</a>
   </div>
 </footer>
+  <!-- 画像拡大表示モーダル -->
+  <div id="photoModal" class="photo-modal" onclick="closePhotoModal()">
+    <span class="photo-modal-close" aria-label="閉じる">&times;</span>
+    <img id="photoModalImg" src="" alt="拡大画像">
+  </div>
+
+  <style>
+    .gallery img {
+      cursor: pointer;
+    }
+    .photo-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .photo-modal.is-open {
+      display: flex;
+    }
+    .photo-modal img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .photo-modal-close {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      font-size: 36px;
+      line-height: 1;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+
+  <script>
+    const photoModal = document.getElementById("photoModal");
+    const photoModalImg = document.getElementById("photoModalImg");
+
+    document.querySelectorAll(".gallery img").forEach((img) => {
+      img.addEventListener("click", () => {
+        photoModalImg.src = img.src;
+        photoModalImg.alt = img.alt;
+        photoModal.classList.add("is-open");
+      });
+    });
+
+    function closePhotoModal() {
+      photoModal.classList.remove("is-open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePhotoModal();
+    });
+  </script>
+</body>
+</html>
