@@ -137,10 +137,13 @@
     <a href="https://x.com/flare_cafe_" target="_blank" class="sns-btn">公式 𝕏 (@flare_cafe_)</a>
   </div>
 </footer>
-  <!-- 画像拡大表示モーダル -->
-  <div id="photoModal" class="photo-modal" onclick="closePhotoModal()">
-    <span class="photo-modal-close" aria-label="閉じる">&times;</span>
-    <img id="photoModalImg" src="" alt="拡大画像">
+ <!-- 画像拡大表示モーダル -->
+  <div id="photoModal" class="photo-modal" onclick="closePhotoModal(event)">
+    <span class="photo-modal-close" onclick="closePhotoModal()" aria-label="閉じる">&times;</span>
+    <button type="button" class="photo-modal-nav prev" onclick="stepPhotoModal(-1, event)" aria-label="前の写真">‹</button>
+    <img id="photoModalImg" src="" alt="拡大画像" onclick="event.stopPropagation()">
+    <button type="button" class="photo-modal-nav next" onclick="stepPhotoModal(1, event)" aria-label="次の写真">›</button>
+    <div id="photoModalCounter" class="photo-modal-counter"></div>
   </div>
 
   <style>
@@ -152,7 +155,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.85);
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -161,8 +164,8 @@
       display: flex;
     }
     .photo-modal img {
-      max-width: 92vw;
-      max-height: 88vh;
+      max-width: 88vw;
+      max-height: 84vh;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
@@ -170,32 +173,91 @@
       position: fixed;
       top: 16px;
       right: 24px;
-      font-size: 36px;
+      font-size: 38px;
       line-height: 1;
       color: #fff;
       cursor: pointer;
       user-select: none;
+    }
+    .photo-modal-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .photo-modal-nav:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .photo-modal-nav.prev {
+      left: 20px;
+    }
+    .photo-modal-nav.next {
+      right: 20px;
+    }
+    .photo-modal-counter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
   </style>
 
   <script>
     const photoModal = document.getElementById("photoModal");
     const photoModalImg = document.getElementById("photoModalImg");
+    const photoModalCounter = document.getElementById("photoModalCounter");
+    const galleryImgs = Array.from(document.querySelectorAll(".gallery img"));
+    let currentPhotoIndex = 0;
 
-    document.querySelectorAll(".gallery img").forEach((img) => {
+    function renderPhotoModal(index) {
+      if (!galleryImgs.length) return;
+      currentPhotoIndex = (index + galleryImgs.length) % galleryImgs.length;
+      const target = galleryImgs[currentPhotoIndex];
+      photoModalImg.src = target.src;
+      photoModalImg.alt = target.alt;
+      photoModalCounter.textContent = `${currentPhotoIndex + 1} / ${galleryImgs.length}`;
+    }
+
+    galleryImgs.forEach((img, index) => {
       img.addEventListener("click", () => {
-        photoModalImg.src = img.src;
-        photoModalImg.alt = img.alt;
+        renderPhotoModal(index);
         photoModal.classList.add("is-open");
       });
     });
 
-    function closePhotoModal() {
-      photoModal.classList.remove("is-open");
+    function stepPhotoModal(step, event) {
+      if (event) event.stopPropagation();
+      renderPhotoModal(currentPhotoIndex + step);
+    }
+
+    function closePhotoModal(event) {
+      if (!event || event.target === photoModal) {
+        photoModal.classList.remove("is-open");
+      }
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePhotoModal();
+      if (!photoModal.classList.contains("is-open")) return;
+      if (e.key === "Escape") photoModal.classList.remove("is-open");
+      if (e.key === "ArrowLeft") renderPhotoModal(currentPhotoIndex - 1);
+      if (e.key === "ArrowRight") renderPhotoModal(currentPhotoIndex + 1);
     });
   </script>
 </body>
