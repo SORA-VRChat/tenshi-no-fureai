@@ -1273,10 +1273,18 @@ footer a:hover,
   font-size: 1.2rem;
   color: #4a6fa5;
   margin: 0;
-  border-left: none; /* ← 左に出ていた黄色い縦線を消去 */
-  padding-left: 0;
+  border: none !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+  background: none !important;
 }
 
+/* 疑似要素で黄色い縦線が描かれている場合も強制的に消す */
+.download-item-title::before,
+.download-item-title::after {
+  content: none !important;
+  display: none !important;
+}
 .download-btn-sm {
   display: inline-flex;
   align-items: center;
