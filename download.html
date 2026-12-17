@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入場者特典 Download | てんしのふれあい</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">てんしのふれあい <i>Angelic touch</i></a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="schedule.html">Event Schedule</a>
+      <a href="character.html">Cast</a>
+      <a href="information.html">Information</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <span class="en-label">DOWNLOAD</span>
+      <h2 class="section-title">入場者特典ダウンロード</h2>
+      <img src="assets/heart_line.png" alt="ハートの飾り線" class="section-line">
+    </div>
+
+    <p style="text-align: center; margin-bottom: 1.5rem; color: #5a6b82;">
+      各キャストの「ダウンロード」ボタンを押して、合言葉を入力してください♪
+    </p>
+
+    <div class="card download-common-note">
+      <p><strong>■ 注意事項</strong></p>
+      <p>・対応バージョン：Unity 2022.3.x (VRChat SDK3)</p>
+      <p>・再配布・自作発言はご遠慮ください。</p>
+    </div>
+
+    <!-- 8人分のカード一覧 -->
+    <div class="download-grid">
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">ねむ</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('nemu')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">きさら</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('kisara')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">そら</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('sora')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">あにゅ</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('anyu')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">くらげ</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('kurage')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">ここのん</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('kokonon')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">ぴび</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('pibi')">ダウンロード</button>
+      </div>
+
+      <div class="card download-item-card">
+        <div class="download-badge">入場者特典</div>
+        <h3 class="download-item-title">宇宙るる</h3>
+        <button type="button" class="download-btn-sm" onclick="checkPass('ruru')">ダウンロード</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>てんしのふれあい <i>Angelic touch</i></p>
+    <div class="footer-sns">
+      <a href="https://x.com/flare_cafe_" target="_blank" rel="noopener" class="sns-btn">
+         公式 𝕏（@flare_cafe_）
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // ★ここをそれぞれの合言葉と実際のファイル名に書き換えてください
+    const packageConfig = {
+      nemu:    { pass: "ねむの合言葉",     file: "assets/nemu.unitypackage",    name: "nemu.unitypackage" },
+      kisara:  { pass: "きさらの合言葉",   file: "assets/kisara.unitypackage",  name: "kisara.unitypackage" },
+      sora:    { pass: "そらの合言葉",     file: "assets/sora.unitypackage",    name: "sora.unitypackage" },
+      anyu:    { pass: "あにゅの合言葉",   file: "assets/anyu.unitypackage",    name: "anyu.unitypackage" },
+      kurage:  { pass: "くらげの合言葉",   file: "assets/kurage.unitypackage",  name: "kurage.unitypackage" },
+      kokonon: { pass: "ここのんの合言葉", file: "assets/kokonon.unitypackage", name: "kokonon.unitypackage" },
+      pibi:    { pass: "ぴびの合言葉",     file: "assets/pibi.unitypackage",    name: "pibi.unitypackage" },
+      ruru:    { pass: "るるの合言葉", file: "assets/ruru.unitypackage",    name: "ruru.unitypackage" }
+    };
+
+    function checkPass(key) {
+      const target = packageConfig[key];
+      if (!target) return;
+
+      const input = prompt("合言葉を入力してください：");
+      if (input === null) return;
+
+      if (input.trim() === target.pass) {
+        const a = document.createElement("a");
+        a.href = target.file;
+        a.download = target.name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else {
+        alert("合言葉が違います。");
+      }
+    }
+  </script>
+</body>
+</html>
