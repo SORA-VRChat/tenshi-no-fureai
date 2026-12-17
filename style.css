@@ -1244,18 +1244,18 @@ footer a:hover,
   max-width: 820px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2列表示 */
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.2rem;
 }
 
 .download-item-card {
-  background-color: #ffffff !important;
-  background-size: cover !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  border: 2px solid #fff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 6px 18px rgba(126, 200, 227, 0.16) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   padding: 1.2rem 1.3rem !important;
   margin-bottom: 0 !important;
   min-height: 105px;
@@ -1271,15 +1271,14 @@ footer a:hover,
   justify-content: space-between;
   gap: 0.8rem;
   min-width: 0;
-  background: rgba(255, 255, 255, 0.78);
+  background: transparent !important;
   padding: 0.45rem 0.9rem;
-  border-radius: 999px;
 }
 
 .download-item-title {
   font-size: 1.1rem;
   color: #4a6fa5;
-  margin: 0 !important;
+  margin: 0 0 0 3em !important; /* 約3文字分右にずらす */
   border: none !important;
   border-left: none !important;
   padding: 0 !important;
@@ -1319,7 +1318,7 @@ footer a:hover,
 
 @media (max-width: 640px) {
   .download-grid {
-    grid-template-columns: 1fr; /* スマホでは1列に戻して見やすく */
+    grid-template-columns: 1fr;
   }
 
   .download-item-card {
@@ -1333,6 +1332,7 @@ footer a:hover,
 
   .download-item-title {
     font-size: 1.05rem;
+    margin-left: 2em !important;
   }
 
   .download-btn-sm {
@@ -1340,3 +1340,4 @@ footer a:hover,
     font-size: 0.82rem;
   }
 }
+
