@@ -1246,14 +1246,19 @@ footer a:hover,
 }
 
 .download-item-card {
-  padding: 1.5rem 1.2rem;
+  background: url("assets/heart_frame.png") center / 100% 100% no-repeat; /* ← heart_frame.png を枠全体に適用 */
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 2.6rem 1.8rem; /* ← ハート枠の装飾に文字が被らないように余白を広めに調整 */
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.7rem;
+  min-height: 230px; /* ← 枠の形が綺麗に保たれる高さ */
 }
-
 .download-badge {
   display: inline-block;
   background: linear-gradient(135deg, #7ec8e3, #5aa9e6);
@@ -1268,6 +1273,8 @@ footer a:hover,
   font-size: 1.2rem;
   color: #4a6fa5;
   margin: 0;
+  border-left: none; /* ← 左に出ていた黄色い縦線を消去 */
+  padding-left: 0;
 }
 
 .download-btn-sm {
