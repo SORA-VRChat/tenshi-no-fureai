@@ -1294,27 +1294,41 @@ footer a:hover,
   display: none !important;
 }
 
-download-btn-sm {
+.download-btn-sm {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  border: none;
-  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: none;
+  box-shadow: none !important;
+  appearance: none;
+  -webkit-appearance: none;
   transition: transform 0.2s, opacity 0.2s;
 }
 
 .download-btn-sm img {
-  height: 44px; /* ← ボタンの大きさ調整はここを変えてね */
+  height: 44px;
   width: auto;
   display: block;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
+
 .download-btn-sm:hover {
   transform: translateY(-2px);
   opacity: 0.9;
+}
+
+.download-btn-sm:focus,
+.download-btn-sm:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 @media (max-width: 640px) {
