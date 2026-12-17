@@ -1250,8 +1250,8 @@ footer a:hover,
 
 .download-item-card {
   background-color: transparent !important;
-  background-size: 100% 100% !important;
-  background-position: center !important;
+  background-size: contain !important;       /* 縦横比を保ったまま収める */
+  background-position: left center !important; /* 左側に配置 */
   background-repeat: no-repeat !important;
   border: none !important;
   border-radius: 0 !important;
@@ -1263,6 +1263,7 @@ footer a:hover,
   flex-direction: row;
   align-items: center;
 }
+
 
 .download-row-content {
   flex: 1;
