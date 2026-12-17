@@ -1225,9 +1225,12 @@ footer a:hover,
   color: #e53e3e;
   font-weight: 700;
 }
-/* 入場者特典 Downloadページ用 */
+
+/* ==========================================
+   購入者特典 Downloadページ用（1列・横並び・キャスト別画像）
+   ========================================== */
 .download-common-note {
-  max-width: 820px;
+  max-width: 720px;
   margin: 0 auto 2rem;
   padding: 1.2rem 1.6rem;
   background: #f7fbff;
@@ -1238,53 +1241,64 @@ footer a:hover,
 }
 
 .download-grid {
-  max-width: 860px;
+  max-width: 720px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 1.2rem;
 }
 
 .download-item-card {
-  background: url("assets/heart_frame.png") center / 100% 100% no-repeat; /* ← heart_frame.png を枠全体に適用 */
-  background-color: transparent;
-  box-shadow: none;
-  border: none;
-  padding: 2.6rem 1.8rem; /* ← ハート枠の装飾に文字が被らないように余白を広めに調整 */
-  text-align: center;
+  background: var(--card-bg) !important;
+  background-image: none !important;
+  border: 2px solid #fff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(126, 200, 227, 0.16) !important;
+  padding: 1rem 1.4rem !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  min-height: 230px; /* ← 枠の形が綺麗に保たれる高さ */
+  gap: 1.2rem;
 }
-.download-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, #7ec8e3, #5aa9e6);
-  color: #ffffff;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 0.22rem 0.9rem;
-  border-radius: 999px;
+
+.download-cast-img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(126, 200, 227, 0.25);
+}
+
+.download-row-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
 }
 
 .download-item-title {
   font-size: 1.2rem;
   color: #4a6fa5;
-  margin: 0;
+  margin: 0 !important;
   border: none !important;
   border-left: none !important;
-  padding-left: 0 !important;
+  padding: 0 !important;
   background: none !important;
+  text-align: left;
 }
 
-/* 疑似要素で黄色い縦線が描かれている場合も強制的に消す */
 .download-item-title::before,
 .download-item-title::after {
   content: none !important;
   display: none !important;
 }
+
 .download-btn-sm {
   display: inline-flex;
   align-items: center;
@@ -1293,16 +1307,38 @@ footer a:hover,
   color: #5c4b18;
   font-weight: 700;
   font-size: 0.88rem;
-  padding: 0.65rem 1.6rem;
+  padding: 0.65rem 1.5rem;
   border-radius: 999px;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(255, 209, 92, 0.35);
   transition: transform 0.2s, box-shadow 0.2s;
-  width: 85%;
 }
 
 .download-btn-sm:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(255, 209, 92, 0.45);
+}
+
+@media (max-width: 540px) {
+  .download-item-card {
+    padding: 0.9rem 1rem !important;
+    gap: 0.9rem;
+  }
+
+  .download-cast-img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .download-item-title {
+    font-size: 1.05rem;
+  }
+
+  .download-btn-sm {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.82rem;
+  }
 }
