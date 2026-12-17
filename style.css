@@ -1294,27 +1294,27 @@ footer a:hover,
   display: none !important;
 }
 
-.download-btn-sm {
+download-btn-sm {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ffe07d 0%, #ffd15c 100%);
-  color: #5c4b18;
-  font-weight: 700;
-  font-size: 0.84rem;
-  padding: 0.55rem 1.2rem;
-  border-radius: 999px;
+  background: transparent;
   border: none;
+  padding: 0;
   cursor: pointer;
-  white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(255, 209, 92, 0.35);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: none;
+  transition: transform 0.2s, opacity 0.2s;
 }
 
+.download-btn-sm img {
+  height: 44px; /* ← ボタンの大きさ調整はここを変えてね */
+  width: auto;
+  display: block;
+}
 .download-btn-sm:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(255, 209, 92, 0.45);
+  opacity: 0.9;
 }
 
 @media (max-width: 640px) {
