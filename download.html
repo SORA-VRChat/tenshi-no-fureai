@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>入場者特典 Download | てんしのふれあい</title>
+  <title>購入者特典 Download | てんしのふれあい</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Pacifico&display=swap" rel="stylesheet">
@@ -17,14 +17,14 @@
       <a href="schedule.html">Event Schedule</a>
       <a href="character.html">Cast</a>
       <a href="information.html">Information</a>
-      <a href="download.html">Download</a>
+      <a href="download.html" class="active">Download</a>
     </nav>
   </header>
 
   <main>
     <div class="section-header">
       <span class="en-label">DOWNLOAD</span>
-      <h2 class="section-title">入場者特典ダウンロード</h2>
+      <h2 class="section-title">購入者特典ダウンロード</h2>
       <img src="assets/heart_line.png" alt="ハートの飾り線" class="section-line">
     </div>
 
@@ -34,59 +34,76 @@
 
     <div class="card download-common-note">
       <p><strong>■ 注意事項</strong></p>
-      <p>・対応バージョン：Unity 2022.3.22f1</p>
+      <p>・対応バージョン：Unity 2022.3.22f1、VRChat SDK 3.0、lilToon 2.3.2</p>
       <p>・再配布・自作発言はご遠慮ください。</p>
+      <p>・合言葉を他の人に伝える、SNSにアップロードする等の行為はお控えください。</p>
     </div>
 
-    <!-- 8人分のカード一覧 -->
+    <!-- 8人分のカード一覧（1列表示） -->
     <div class="download-grid">
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">ねむ</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('nemu')">ダウンロード</button>
+        <img src="assets/download_ねむ.png" alt="ねむ" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">ねむ</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('nemu')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">きさら</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('kisara')">ダウンロード</button>
+        <img src="assets/download_きさら.png" alt="きさら" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">きさら</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('kisara')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">そら</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('sora')">ダウンロード</button>
+        <img src="assets/download_そら.png" alt="そら" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">そら</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('sora')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">あにゅ</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('anyu')">ダウンロード</button>
+        <img src="assets/download_あにゅ.png" alt="あにゅ" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">あにゅ</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('anyu')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">くらげ</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('kurage')">ダウンロード</button>
+        <img src="assets/download_くらげ.png" alt="くらげ" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">くらげ</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('kurage')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">ここのん</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('kokonon')">ダウンロード</button>
+        <img src="assets/download_ここのん.png" alt="ここのん" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">ここのん</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('cokonon')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">ぴび</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('pibi')">ダウンロード</button>
+        <img src="assets/download_ぴび.png" alt="ぴび" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">ぴび</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('pibi')">ダウンロード</button>
+        </div>
       </div>
 
       <div class="card download-item-card">
-        <div class="download-badge">入場者特典</div>
-        <h3 class="download-item-title">宇宙るる</h3>
-        <button type="button" class="download-btn-sm" onclick="checkPass('ruru')">ダウンロード</button>
+        <img src="assets/download_宇宙るる.png" alt="宇宙るる" class="download-cast-img">
+        <div class="download-row-content">
+          <h3 class="download-item-title">宇宙るる</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('ruru')">ダウンロード</button>
+        </div>
       </div>
 
     </div>
@@ -111,7 +128,7 @@
       kurage:  { pass: "くらげの合言葉",   file: "assets/kurage.unitypackage",  name: "kurage.unitypackage" },
       cokonon: { pass: "ここのんの合言葉", file: "assets/cokonon.unitypackage", name: "cokonon.unitypackage" },
       pibi:    { pass: "ぴびの合言葉",     file: "assets/pibi.unitypackage",    name: "pibi.unitypackage" },
-      ruru:    { pass: "るるの合言葉", 　　file: "assets/ruru.unitypackage",    name: "ruru.unitypackage" }
+      ruru:    { pass: "るるの合言葉",     file: "assets/ruru.unitypackage",    name: "ruru.unitypackage" }
     };
 
     function checkPass(key) {
@@ -135,3 +152,4 @@
   </script>
 </body>
 </html>
+
