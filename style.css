@@ -1378,3 +1378,20 @@ footer a:hover,
   height: auto;
   margin: 0 auto;
 }
+
+/* スタッフ詳細ページ：名前画像の巨大化を防ぐ */
+.cast-info-col .staff-name-img {
+  display: block !important;
+  margin: 0.2rem auto 1rem !important;
+  text-align: center !important;
+  max-width: 240px !important;
+}
+
+.cast-info-col .staff-name-img img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 240px !important; /* ← 大きさの調整はここを変えてね */
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+}
