@@ -1356,3 +1356,25 @@ footer a:hover,
   }
 }
 
+/* キャスト詳細ページ：名前を画像に差し替えたときのスタイル */
+.cast-info-col h2.cast-name-img {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0.2rem auto 1rem !important;
+}
+
+.cast-info-col h2.cast-name-img::before,
+.cast-info-col h2.cast-name-img::after {
+  content: none !important;
+  display: none !important;
+}
+
+.cast-info-col h2.cast-name-img img {
+  display: block;
+  max-width: 240px; /* ← 画像の横幅の調整はここを変えてね */
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
