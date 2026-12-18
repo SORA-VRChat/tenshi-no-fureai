@@ -1395,3 +1395,15 @@ footer a:hover,
   max-height: none !important;
   margin: 0 auto !important;
 }
+/* ヘッダーのロゴ画像 */
+header .logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+header .logo img {
+  display: block;
+  height: 40px; /* ← ロゴの大きさ（高さ）の調整はここを変えてね */
+  width: auto;
+  max-width: 100%;
+}
