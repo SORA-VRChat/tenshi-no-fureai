@@ -1373,7 +1373,7 @@ footer a:hover,
 
 .cast-info-col h2.cast-name-img img {
   display: block;
-  max-width: 240px; /* ← 画像の横幅の調整はここを変えてね */
+  max-width: 500px; /* ← 画像の横幅の調整はここを変えてね */
   width: 100%;
   height: auto;
   margin: 0 auto;
