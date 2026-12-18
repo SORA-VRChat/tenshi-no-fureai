@@ -1403,7 +1403,7 @@ header .logo {
 
 header .logo img {
   display: block;
-  height: 40px; /* ← ロゴの大きさ（高さ）の調整はここを変えてね */
+  height: 240px; /* ← ロゴの大きさ（高さ）の調整はここを変えてね */
   width: auto;
   max-width: 100%;
 }
