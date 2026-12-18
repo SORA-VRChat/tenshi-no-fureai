@@ -1378,3 +1378,48 @@ footer a:hover,
   height: auto;
   margin: 0 auto;
 }
+
+/* キャスト詳細ページ：右側の文章エリアの横幅を安定させる */
+.cast-detail-container,
+.cast-detail-grid {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.cast-img-col,
+.cast-photo-col {
+  flex: 0 0 42%; /* 左側の画像エリアの横幅を固定 */
+  max-width: 42%;
+}
+
+.cast-info-col {
+  flex: 1;       /* 右側の文章エリアを残りの幅いっぱいに広げる */
+  min-width: 0;
+}
+
+/* 「入場者特典」やリンクが変に改行されないようにする */
+.cast-info-col table th,
+.cast-info-col table td,
+.cast-info-col dl dt,
+.cast-info-col dl dd,
+.profile-row span,
+.profile-label,
+.profile-value {
+  white-space: nowrap;
+}
+
+/* スマホでは縦並びに戻す */
+@media (max-width: 768px) {
+  .cast-detail-container,
+  .cast-detail-grid {
+    flex-direction: column;
+  }
+
+  .cast-img-col,
+  .cast-photo-col {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+  }
+}
