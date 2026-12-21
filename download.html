@@ -12,8 +12,8 @@
 <body>
   <header>
     <a href="index.html" class="logo">
-  <img src="assets/logo.png" alt="てんしのふれあい Angelic touch">
-</a>
+      <img src="assets/logo.png" alt="てんしのふれあい Angelic touch">
+    </a>
 
     <nav>
       <a href="index.html#about">About</a>
@@ -42,7 +42,7 @@
       <p>・合言葉を他の人に伝える、SNSにアップロードする等の行為はお控えください。</p>
     </div>
 
-     <!-- 8人分のカード一覧 -->
+    <!-- 9人分のカード一覧 -->
     <div class="download-grid">
 
       <div class="card download-item-card" style="background-image: url('assets/download_nemu.png');">
@@ -117,6 +117,16 @@
         </div>
       </div>
 
+      <div class="card download-item-card" style="background-image: url('assets/download_mizinko.png');">
+        <div class="download-row-content">
+          <h3 class="download-item-title">みぢんこ</h3>
+          <button type="button" class="download-btn-sm" onclick="checkPass('mizinko')">
+            <img src="assets/DL_button.png" alt="ダウンロード">
+          </button>
+        </div>
+      </div>
+
+
     </div>
 
   </main>
@@ -133,14 +143,15 @@
   <script>
     // ★ここをそれぞれの合言葉と実際のファイル名に書き換えてください
     const packageConfig = {
-      nemu:    { pass: "ベルフラワー",     file: "assets/nemu.unitypackage",    name: "nemu.unitypackage" },
-      kisara:  { pass: "アガパンサス",   file: "assets/kisara.unitypackage",  name: "kisara.unitypackage" },
-      sora:    { pass: "アルメリア",     file: "assets/sora.unitypackage",    name: "sora.unitypackage" },
-      anyu:    { pass: "アルストロメリア",   file: "assets/anyu.unitypackage",    name: "anyu.unitypackage" },
-      kurage:  { pass: "スノーフレーク",   file: "assets/kurage.unitypackage",  name: "kurage.unitypackage" },
-      cokonon: { pass: "ユキヤナギ", file: "assets/cokonon.unitypackage", name: "cokonon.unitypackage" },
-      pibi:    { pass: "グラジオラス",     file: "assets/pibi.unitypackage",    name: "pibi.unitypackage" },
-      ruru:    { pass: "ホワイトレースフラワー",     file: "assets/ruru.unitypackage",    name: "ruru.unitypackage" }
+      nemu:    { pass: "ベルフラワー",         file: "assets/nemu.unitypackage",    name: "nemu.unitypackage" },
+      kisara:  { pass: "アガパンサス",           file: "assets/kisara.unitypackage",  name: "kisara.unitypackage" },
+      sora:    { pass: "アルメリア",             file: "assets/sora.unitypackage",    name: "sora.unitypackage" },
+      anyu:    { pass: "アルストロメリア",       file: "assets/anyu.unitypackage",    name: "anyu.unitypackage" },
+      kurage:  { pass: "スノーフレーク",         file: "assets/kurage.unitypackage",  name: "kurage.unitypackage" },
+      cokonon: { pass: "ユキヤナギ",             file: "assets/cokonon.unitypackage", name: "cokonon.unitypackage" },
+      pibi:    { pass: "グラジオラス",           file: "assets/pibi.unitypackage",    name: "pibi.unitypackage" },
+      ruru:    { pass: "ホワイトレースフラワー", file: "assets/ruru.unitypackage",    name: "ruru.unitypackage" },
+      mizinko: { pass: "みぢんこの愛言葉",       file: "assets/mizinko.unitypackage", name: "mizinko.unitypackage" }
     };
 
     function checkPass(key) {
@@ -164,4 +175,3 @@
   </script>
 </body>
 </html>
-
